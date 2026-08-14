@@ -23,6 +23,24 @@ link with a colleague and they get the exact same setup.
   unescaped and last so it stays readable: `?w=375&h=667&url=https://example.com?a=1&b=2`.
 - **`srcdoc` mode** for testing a raw HTML embed snippet, and **Copy embed code** for the matching
   `<iframe>` tag.
+- **A companion probe page.** The **Testing page** button loads `manablade.com/iframe-testing`: 76
+  buttons, each calling one browser API and printing the raw result. Flip a directive off, hit
+  Apply, press the button again, and read the error — the browser names the blocking directive in
+  the message. It also reports the frame's context and, on Chromium,
+  `document.featurePolicy.allowedFeatures()`, which lists exactly what the current `allow` string
+  granted.
+
+### The probe page
+
+`pages/testing.tsx` is the source for that page, but it is **not** served from this app — a probe
+embedded from its own origin proves nothing about cross-origin permission delegation, so it is
+deployed to a different domain and `TESTING_PAGE_URL` in `src/MainView.tsx` points at it.
+
+The file is deliberately self-contained: no imports beyond `react`/`next`, no project CSS, only
+Tailwind utilities, and every colour set explicitly so the host's global styles cannot change how
+it renders. Copying it into any Next.js + Tailwind `pages/` directory is all the deployment it
+needs. Probes marked _prompts_ open a permission dialog or picker and are skipped by "Run all";
+the one marked _disruptive_ navigates the top-level page.
 
 ## What it deliberately does not do
 

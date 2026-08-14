@@ -21,6 +21,12 @@ import type { AppConfig, FrameConfig, ViewportConfig } from './config'
 
 const BOOT: AppConfig = typeof window === 'undefined' ? DEFAULT_CONFIG : initialConfig()
 
+/**
+ * The API probe page (this repo's pages/testing.tsx), deployed to a different origin on purpose —
+ * embedding it from here has to be cross-origin for the permission tests to mean anything.
+ */
+const TESTING_PAGE_URL = 'https://manablade.com/iframe-testing'
+
 const statusLabel: Record<FrameStatus['state'], string> = {
   empty: 'Idle',
   loading: 'Loading',
@@ -44,8 +50,8 @@ export const MainView = () => {
   const config: AppConfig = { frame: applied, viewport }
   const patch = (values: Partial<FrameConfig>) => setDraft(current => ({ ...current, ...values }))
 
-  const apply = () => {
-    const next = { ...draft, url: normalizeUrl(draft.url) }
+  const apply = (override?: Partial<FrameConfig>) => {
+    const next = { ...draft, ...override, url: normalizeUrl(override?.url ?? draft.url) }
     setDraft(next)
     setApplied(next)
     setMountKey(key => key + 1)
@@ -127,7 +133,7 @@ export const MainView = () => {
                 onChange={event => patch({ srcdoc: event.target.value })}
               />
             )}
-            <button type="button" className={`btn primary${dirty ? ' is-dirty' : ''}`} onClick={apply}>
+            <button type="button" className={`btn primary${dirty ? ' is-dirty' : ''}`} onClick={() => apply()}>
               {dirty ? 'Apply & remount' : 'Remount'}
             </button>
             <button
@@ -137,6 +143,14 @@ export const MainView = () => {
               onClick={() => copy(shareLink(config), 'Share link copied')}
             >
               Share
+            </button>
+            <button
+              type="button"
+              className="btn"
+              title={`Load ${TESTING_PAGE_URL} — a cross-origin page with a button per API, so you can see what each allow directive actually unlocks`}
+              onClick={() => apply({ mode: 'url', url: TESTING_PAGE_URL })}
+            >
+              Testing page
             </button>
           </div>
 
