@@ -1,4 +1,6 @@
 import { Dialog } from './Dialog'
+import { SupportRow } from './SupportRow'
+import { SANDBOX_SUPPORT } from './browser-support'
 import { SANDBOX_TOKENS, hasSandboxToken, toggleSandboxToken } from './sandbox-tokens'
 
 type Props = {
@@ -40,6 +42,7 @@ export const SandboxDialog = ({ open, onClose, sandbox, onChange }: Props) => (
               </span>
               <span className="token-desc">{token.description}</span>
               {token.note && <span className="token-note">{token.note}</span>}
+              <SupportRow support={SANDBOX_SUPPORT[token.name]} />
             </button>
           </li>
         )

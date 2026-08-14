@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Dialog } from './Dialog'
+import { SupportRow } from './SupportRow'
+import { ALLOW_SUPPORT } from './browser-support'
 import {
   ALLOWLIST_VALUES,
   ALLOW_GROUPS,
@@ -45,6 +47,11 @@ export const AllowDialog = ({ open, onClose, allow, onChange }: Props) => {
         <>
           Click a feature to add it to <code>allow</code>, click it again to remove it. {parseAllow(allow).length}{' '}
           currently set.
+          <span className="dialog-legend">
+            Version pills say which browsers honour the directive in <code>allow</code> (per MDN); the status badge says
+            where the API itself ships. They can differ — Firefox parses <code>serial</code> without implementing Web
+            Serial.
+          </span>
         </>
       }
       toolbar={
@@ -115,6 +122,7 @@ export const AllowDialog = ({ open, onClose, allow, onChange }: Props) => {
                     </span>
                     <span className="token-api">{feature.api}</span>
                     <span className="token-desc">{feature.description}</span>
+                    <SupportRow support={ALLOW_SUPPORT[feature.name]} />
                   </button>
                 </li>
               )

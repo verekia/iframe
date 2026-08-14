@@ -437,6 +437,13 @@
     font-size: 0.78rem;
   }
 
+  .dialog-legend {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--color-muted-3);
+    font-size: 0.72rem;
+  }
+
   .dialog-toolbar {
     display: flex;
     align-items: center;
@@ -550,6 +557,36 @@
 
   .token.is-active .token-api {
     color: #cfe0ff;
+  }
+
+  .support-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin-top: 0.15rem;
+  }
+
+  .support {
+    padding: 0 0.3rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 3px;
+    color: var(--color-muted-3);
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+
+  .support.is-yes {
+    color: var(--color-ok);
+    border-color: #3d6b45;
+  }
+
+  .support.is-partial {
+    color: var(--color-warn);
+    border-color: #6b5a2a;
+  }
+
+  .token.is-active .support.is-no {
+    color: var(--color-muted-2);
   }
 
   .dialog-empty {

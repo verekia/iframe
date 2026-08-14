@@ -11,10 +11,11 @@ link with a colleague and they get the exact same setup.
 - **Explicit remount.** Attribute edits set a dirty flag; hitting **Apply** destroys the `<iframe>`
   element and builds a new one from scratch, so nothing carries over between tests. Size and zoom
   apply live, since those need no remount.
-- **`allow` browser.** ~96 Permissions Policy directives, grouped and documented with the API each
-  one gates, filterable by name, API or purpose — typing `passkey`, `webcam` or `dark mode` finds
-  the right one. Clicking toggles the directive in the `allow` string, with a choice of allowlist
-  value (`'src'`, `*`, `'self'`, `'none'` or a specific origin).
+- **`allow` browser.** ~96 Permissions Policy directives in a scrollable, grouped list, each
+  documented with the API it gates and — where MDN has compat data — the Chrome/Firefox/Safari
+  version that honours it. A filter narrows by name, API or purpose, so `passkey`, `webcam` or
+  `dark mode` all find the right entry. Clicking toggles the directive in the `allow` string, with
+  a choice of allowlist value (`'src'`, `*`, `'self'`, `'none'` or a specific origin).
 - **`sandbox` browser.** Same treatment for the sandbox tokens.
 - **Viewport control.** Device breakpoints, a width/height swap, drag-to-resize from the frame's
   corner, fill-width, and 25–100% zoom for previewing large viewports on a small screen.
@@ -54,6 +55,11 @@ Next.js Pages Router, but really a client-only React app: `pages/index.tsx` dyna
 - **`src/allow-features.ts`** — the documented Permissions Policy registry plus the `allow` string
   parse/toggle helpers.
 - **`src/sandbox-tokens.ts`** — the same for `sandbox`.
+- **`src/browser-support.ts`** — per-directive support, generated from `@mdn/browser-compat-data`.
+  It reads `html.elements.iframe.allow` / `.sandbox`, **not**
+  `http.headers.Permissions-Policy`: the latter tracks the response header, which neither Firefox
+  nor Safari ships, so every directive would read as unsupported there despite both honouring the
+  attribute. Regenerate by re-running the extraction against a newer BCD release.
 - **`src/config.ts`** — config types, defaults, the query-string codec, and localStorage
   persistence.
 - **`src/Dialog.tsx`**, **`src/AllowDialog.tsx`**, **`src/SandboxDialog.tsx`** — the picker dialogs.
