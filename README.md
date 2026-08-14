@@ -60,6 +60,18 @@ bun run build      # static export (output: 'export')
 bun run all        # format:check + lint + typecheck + warden — run before considering work done
 ```
 
+## Deployment
+
+Same shape as tex7. The `Dockerfile` builds the static export with Bun and serves `out/` from
+nginx-brotli; `nginx.conf` handles gzip/brotli, asset caching and `try_files` so `/testing`
+resolves to `testing.html`. `./deploy.sh` builds `verekia/iframe` for arm64, ships the image to
+midgar over ssh and brings the `iframe` service up with compose — so the host needs an `iframe`
+entry in its compose file.
+
+```bash
+./deploy.sh
+```
+
 ## Architecture
 
 Next.js Pages Router, but really a client-only React app: `pages/index.tsx` dynamically imports
